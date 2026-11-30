@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ZmianaWygladu"
+rootProject.name = "PersonalizatorTekstu"
 include(":app")

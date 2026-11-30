@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- #AARRGGBB: alfa CC = około 80% krycia, tło prześwituje przez kartę. -->
+    <color name="card_bg">#CCFFFFFF</color>
+    <color name="text_color">#FF212121</color>
+</resources>

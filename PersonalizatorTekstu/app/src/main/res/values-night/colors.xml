@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ciemne wartości dla trybu nocnego. -->
+    <color name="card_bg">#CC1E1E1E</color>
+    <color name="text_color">#FFF5F5F5</color>
+</resources>

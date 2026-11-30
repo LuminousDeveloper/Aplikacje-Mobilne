@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- #AARRGGBB: alfa 0xCC = około 80% krycia, tło prześwituje przez panel. -->
-    <color name="card_bg">#CC121212</color>
-    <color name="text_color">#FFFFFFFF</color>
-</resources>

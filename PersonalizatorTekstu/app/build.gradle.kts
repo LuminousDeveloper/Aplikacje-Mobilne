@@ -3,12 +3,12 @@ plugins {
 }
 
 android {
-    namespace = "com.example.zmianawygladu"
+    namespace = "com.example.personalizatortekstu"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.zmianawygladu"
-        minSdk = 24
+        applicationId = "com.example.personalizatortekstu"
+        minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
@@ -27,4 +27,8 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+}
+
+dependencies {
+    implementation("androidx.appcompat:appcompat:1.6.1")
 }
