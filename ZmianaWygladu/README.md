@@ -2,11 +2,10 @@
 
 # 🎨 Zmiana wyglądu
 
-**Projekt interfejsu Android w czystym XML — cały ekran w jednym pliku `activity_main.xml`.**
+**Prosty interfejs Android w XML — `FrameLayout`, przezroczysty panel i kilka podstawowych widoków.**
 
 [![Android](https://img.shields.io/badge/Android-API%2024%2B-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 [![XML](https://img.shields.io/badge/UI-XML-FF6F00)](app/src/main/res/layout/activity_main.xml)
-[![Gradle](https://img.shields.io/badge/Gradle-8.13-02303A?logo=gradle&logoColor=white)](https://gradle.org)
 
 </div>
 
@@ -14,75 +13,77 @@
 
 ## 📖 Opis
 
-Projekt zaliczeniowy z przedmiotu **Aplikacje Mobilne**, skupiony na warstwie wizualnej
-aplikacji Android. Cały interfejs — tło, karta, tekst, przyciski i przełącznik — znajduje się
-w **jednym pliku** [`activity_main.xml`](app/src/main/res/layout/activity_main.xml).
-Layout nie jest dzielony na fragmenty ani dodatkowe pliki `include`.
+Projekt interfejsu Android wykonany wyłącznie na podstawie materiałów z zajęć:
+`XML wstęp`, `XML_CZ2`, `FrameLayout` oraz `Przezroczystość w Androidzie`.
 
-Ekran składa się z wyśrodkowanej karty na gradientowym tle. Karta zawiera tytuł,
-trzy przyciski oraz przełącznik trybu nocnego. Kolory i tło są wydzielone do zasobów,
-dzięki czemu można je łatwo zmieniać bez modyfikowania samego layoutu.
+Cały układ znajduje się w jednym pliku
+[`activity_main.xml`](app/src/main/res/layout/activity_main.xml). Tło jest obrazem,
+a na nim leży półprzezroczysty panel z tekstem i trzema przyciskami.
 
-> **Zakres projektu:** to etap samego interfejsu XML. Przyciski i przełącznik są
-> przygotowane wizualnie; podłączenie logiki Java może być kolejnym etapem.
+## 📱 Zrzut ekranu
 
-## 🧩 Elementy interfejsu
+<p align="center">
+  <img src="docs/screenshot.png" alt="Ekran aplikacji: tło i półprzezroczysty panel z przyciskami" width="300">
+</p>
 
-| Element | Rola |
+## 🧩 Wykorzystane elementy
+
+| Element / atrybut | Zastosowanie |
 |---|---|
-| `rootLayout` | główny kontener ekranu z gradientowym tłem `@drawable/tlo1` |
-| `cardLayou` | biała karta z zawartością, wyśrodkowana na ekranie |
-| `tvText` | tytuł karty, pogrubiony tekst 26sp |
-| `btnChangeText` | przycisk „Zmień tekst” |
-| `btnChangeColor` | przycisk „Zmień kolor tekstu” |
-| `btnChangeBg` | przycisk „Zmień tło” |
-| `switchNight` | przełącznik „Tryb nocny” (`SwitchCompat`) |
+| `FrameLayout` | nakłada panel na tło |
+| `LinearLayout` | układa tekst i przyciski pionowo |
+| `TextView` | nagłówek ekranu |
+| `Button` | trzy przyciski do zmiany wyglądu |
+| `android:background` | obraz tła oraz kolor panelu |
+| `android:layout_gravity="center"` | wyśrodkowanie panelu w `FrameLayout` |
+| `android:layout_margin` | odstęp panelu od krawędzi ekranu |
+| `android:padding` | odstęp zawartości od krawędzi panelu |
+| `android:textSize`, `textStyle`, `textColor` | wygląd tekstu |
+| `android:id` | identyfikatory potrzebne później w Javie |
+| `#AARRGGBB` | kolor panelu z kanałem alfa |
 
-## 🖼️ Podgląd układu
+## 🔍 Przezroczystość panelu
 
-```text
-┌──────────────────────────────────┐
-│  tło: gradient @drawable/tlo1    │
-│                                  │
-│   ┌──────────────────────────┐   │
-│   │      Tekst 26sp bold     │   │
-│   │  [   Zmień tekst      ]  │   │
-│   │  [ Zmień kolor tekstu ]  │   │
-│   │  [    Zmień tło       ]  │   │
-│   │  [ ] Tryb nocny          │   │
-│   └──────────────────────────┘   │
-│                                  │
-└──────────────────────────────────┘
+Kolor panelu jest zapisany w `colors.xml` jako:
+
+```xml
+<color name="card_bg">#CC121212</color>
 ```
 
-## 🛠️ Technologie
+Format `#AARRGGBB` oznacza:
 
-| Technologia | Wersja / szczegóły |
-|---|---|
-| Interfejs | XML — jeden plik `activity_main.xml` |
-| Android SDK | compileSdk 36, targetSdk 36 |
-| Minimalna wersja Androida | API 24 (Android 7.0) |
-| Android Gradle Plugin | 8.12.3 |
-| Gradle | 8.13 (wrapper) |
-| Biblioteki | AndroidX AppCompat 1.6.1 |
-| Motyw | `Theme.AppCompat.DayNight.NoActionBar` |
+- `CC` — kanał alfa (około 80% krycia),
+- `12 12 12` — kolor ciemnoszary.
 
-## ✅ Wymagania
+Dzięki temu przez panel prześwituje obraz tła. Im mniejsza wartość alfa, tym bardziej
+widoczne jest tło.
 
-- **Android Studio** (zalecana aktualna wersja) lub JDK 17+ i Android SDK.
-- Zainstalowany **Android SDK Platform 36**.
-- Emulator lub urządzenie z Androidem 7.0 (API 24) lub nowszym.
+## 🗂️ Struktura projektu
+
+```text
+ZmianaWygladu/
+├── app/src/main/
+│   ├── java/com/example/zmianawygladu/
+│   │   └── MainActivity.java          ← wyświetla layout
+│   └── res/
+│       ├── drawable/tlo1.png          ← obraz tła
+│       ├── layout/activity_main.xml   ← cały interfejs (jeden plik)
+│       └── values/
+│           ├── colors.xml             ← kolor panelu i tekstu
+│           └── strings.xml            ← nazwa aplikacji
+├── build.gradle.kts
+├── settings.gradle.kts
+└── gradlew / gradlew.bat
+```
 
 ## 🚀 Uruchomienie
 
-### Android Studio
-
-1. Otwórz Android Studio i wybierz **File → Open…**.
-2. Wskaż katalog `ZmianaWygladu` (nie katalog główny repozytorium).
+1. W Android Studio wybierz **File → Open…**.
+2. Wskaż katalog `ZmianaWygladu`.
 3. Poczekaj na synchronizację Gradle.
 4. Uruchom aplikację przyciskiem **Run ▶**.
 
-### Wiersz poleceń
+Z terminala:
 
 ```bash
 # Windows
@@ -92,51 +93,14 @@ gradlew.bat assembleDebug
 ./gradlew assembleDebug
 ```
 
-Plik APK znajdziesz w:
+## ⚠️ Zakres projektu
 
-```text
-app/build/outputs/apk/debug/app-debug.apk
-```
+To projekt **samego interfejsu XML**. Przyciski mają nadane `android:id`, ale nie mają
+jeszcze podpiętej obsługi w Javie — może ona powstać w kolejnym etapie.
 
-## 🗂️ Struktura projektu
-
-```text
-ZmianaWygladu/
-├── app/
-│   ├── build.gradle.kts
-│   └── src/main/
-│       ├── AndroidManifest.xml
-│       ├── java/com/example/zmianawygladu/
-│       │   └── MainActivity.java          ← minimalna aktywność uruchamiająca layout
-│       └── res/
-│           ├── layout/activity_main.xml   ← cały interfejs (jeden plik)
-│           ├── drawable/tlo1.xml          ← gradient tła
-│           ├── drawable-night/tlo1.xml    ← ciemny gradient
-│           ├── values/colors.xml
-│           ├── values/themes.xml
-│           └── values/strings.xml
-├── build.gradle.kts
-├── settings.gradle.kts
-└── gradlew / gradlew.bat
-```
-
-## 🎨 Zasoby wizualne
-
-- `@drawable/tlo1` — gradientowe tło ekranu (jasna wersja),
-- `@drawable/tlo1` w `drawable-night` — ciemna wersja tła,
-- `@color/card_bg` — tło karty (jasne / ciemne),
-- `@color/text_color` — kolor tekstu (ciemny / jasny),
-- `@color/primary`, `@color/primary_dark`, `@color/accent` — kolory motywu.
-
-Nazwy identyfikatorów i zasobów (`tlo1`, `card_bg`, `text_color`) pochodzą
-z dostarczonego layoutu i zostały zachowane bez zmian.
-
-## 🗺️ Kolejne kroki
-
-- [ ] Podłączenie przycisków do zmiany tekstu, koloru i tła.
-- [ ] Obsługa przełącznika trybu nocnego.
-- [ ] Zapis wybranych ustawień po restarcie aplikacji.
-- [ ] Animacje przejść między kolorami.
+Celowo nie ma tu rozbudowanych motywów, trybu nocnego, `SwitchCompat`, gradientów ani
+dodatkowych bibliotek. Wykorzystane są tylko podstawowe elementy i atrybuty z materiałów
+z zajęć.
 
 ---
 
